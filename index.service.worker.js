@@ -4,7 +4,7 @@
 // Incrementing CACHE_VERSION will kick off the install event and force
 // previously cached resources to be updated from the network.
 /** @type {string} */
-const CACHE_VERSION = '1797270797|6877534';
+const CACHE_VERSION = '1797271700|6831695';
 /** @type {string} */
 const CACHE_PREFIX = 'World of Choices-sw-cache-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
@@ -164,11 +164,14 @@ self.addEventListener('message', (event) => {
 	});
 });
 
-// woc-push : rappels envoyés par le serveur (fonction push)
+// woc-push : décisions à prendre et résultats de décisions, envoyés par le serveur (fonction push)
 self.addEventListener('push', function (e) {
   var d = {};
   try { d = e.data ? e.data.json() : {}; } catch (x) { d = { body: e.data ? e.data.text() : '' }; }
-  e.waitUntil(self.registration.showNotification(d.title || 'World of Choices', { body: d.body || '', tag: d.tag || 'woc', icon: 'index.144x144.png', badge: 'index.144x144.png' }));
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (l) {
+    for (var i = 0; i < l.length; i++) { if (l[i].visibilityState === 'visible') return; } // jeu à l'écran : le joueur le voit déjà
+    return self.registration.showNotification(d.title || 'World of Choices', { body: d.body || '', tag: d.tag || 'woc', icon: 'index.144x144.png', badge: 'index.144x144.png' });
+  }));
 });
 self.addEventListener('notificationclick', function (e) {
   e.notification.close();
