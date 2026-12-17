@@ -4,7 +4,7 @@
 // Incrementing CACHE_VERSION will kick off the install event and force
 // previously cached resources to be updated from the network.
 /** @type {string} */
-const CACHE_VERSION = '1797498931|4758343';
+const CACHE_VERSION = '1797499912|4839848';
 /** @type {string} */
 const CACHE_PREFIX = 'World of Choices-sw-cache-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
@@ -17,7 +17,7 @@ const ENSURE_CROSSORIGIN_ISOLATION_HEADERS = false;
 const CACHED_FILES = ["index.html","index.js","index.offline.html","index.icon.png","index.apple-touch-icon.png","index.audio.worklet.js","index.audio.position.worklet.js"];
 // Files that we might not want the user to preload, and will only be cached on first load.
 /** @type {string[]} */
-const CACHEABLE_FILES = ["index.wasm","index.pck"];
+const CACHEABLE_FILES = ["index.pck"]; // le moteur est gardé par la page (tools/web_boot.js)
 const FULL_CACHE = CACHED_FILES.concat(CACHEABLE_FILES);
 
 self.addEventListener('install', (event) => {
@@ -82,7 +82,7 @@ async function fetchAndCache(event, cache, isCacheable) {
 
 	if (isCacheable) {
 		// And update the cache
-		cache.put(event.request, response.clone());
+		event.waitUntil(cache.put(event.request, response.clone()).catch(() => null)); // jamais coupé en route
 	}
 
 	return response;
