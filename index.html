@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-	<head><script>window.__wocV='1797698636|5099571';window.__wocE={v:'ff9a6dd128625680',size:32012415}</script><script>/* woc-boot : démarrage du jeu web, injecté dans index.html par tools/patch_sw.py.
+	<head><script>window.__wocV='1797698789|5772226';window.__wocE={v:'ff9a6dd128625680',size:32012415}</script><script>/* woc-boot : démarrage du jeu web, injecté dans index.html par tools/patch_sw.py.
    Godot attend sans fin si un téléchargement se bloque ou se coupe. Ici, sans octet reçu pendant 12 s, le fichier est
    redemandé directement au site, et la suite reprend là où elle s'était arrêtée. Après 5 échecs de suite : un bouton.
    Le moteur (index.wasm, 10 Mo compressés) est gardé à part : il n'est retéléchargé que s'il a vraiment changé. */
@@ -40,7 +40,7 @@
   async function ask(name, n, signal) {
     var wasm = name === 'index.wasm';
     if (n) return real((wasm ? key + '&' : name + '?') + 'r=' + Date.now(), { signal: signal, cache: 'no-store' }); // hors du service worker
-    return wasm && await kept() || real(wasm ? key : name, { signal: signal });
+    return wasm && await kept() || real(wasm ? key : name, { signal: signal, cache: wasm ? 'default' : 'no-cache' }); // jamais l'ancien jeu avec la nouvelle page
   }
   async function keep(chunks, tag) {
     try {
