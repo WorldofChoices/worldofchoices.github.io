@@ -4,7 +4,7 @@
 // Incrementing CACHE_VERSION will kick off the install event and force
 // previously cached resources to be updated from the network.
 /** @type {string} */
-const CACHE_VERSION = '1797977418|5284336';
+const CACHE_VERSION = '1797977762|5317986';
 /** @type {string} */
 const CACHE_PREFIX = 'World of Choices-sw-cache-';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
